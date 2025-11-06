@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Girlfriend, Kash?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: "Mali", sans-serif;
+      background-color: #fff5f8;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      background: #ffffffb0;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h1 {
+      color: #c2185b;
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #333;
+      font-size: 1.1em;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      margin: 10px;
+      transition: transform 0.2s ease, background-color 0.3s ease;
+    }
+
+    #yesButton {
+      background-color: #3cb371;
+    }
+
+    #noButton {
+      background-color: #c2185b;
+    }
+
+    #yesButton:hover {
+      background-color: #32925d;
+      transform: scale(1.05);
+    }
+
+    #noButton:hover {
+      background-color: #9b144a;
+      transform: scale(1.05);
+    }
+
+    #responseMessage {
+      margin-top: 20px;
+      color: #c2185b;
+      font-size: 1.3em;
+      display: none;
+    }
+
+    .heart {
+      position: fixed;
+      color: #ff69b4;
+      font-size: 1.5em;
+      animation: floatUp 5s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(1); opacity: 1; }
+      to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Dear Kashh 🫰🏻💖</h1>
+    <p>I don’t know when it happened… maybe when you smiled, maybe when you spoke.
+But ever since that moment, you’ve been in my thoughts every single day.
+It’s crazy — how someone can become your peace without even trying.
+It’s one-sided, I know… but my heart already calls you mine..<br><br>
+    Will you make me the happiest person in the world and be my girlfriend?</p>
+    <div class="buttons">
+      <button id="yesButton">Yes!</button>
+      <button id="noButton">No</button>
+    </div>
+    <div id="responseMessage"></div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_57a59f2e5a.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const yesButton = document.getElementById("yesButton");
+      const noButton = document.getElementById("noButton");
+      const responseMessage = document.getElementById("responseMessage");
+      const bgMusic = document.getElementById("bgMusic");
+
+      const questions = [
+        "Are you sure?",
+        "Are you really sure??",
+        "Are you really really sure???",
+        "Think again?",
+        "Don't believe in second chances?",
+        "I'll be sad 😢",
+        "I'll be more sad 😭",
+        "I'll be very sad 😭",
+        "I'll be very very sad 😭",
+        "Maybe we can talk about it?",
+        "I am not going to ask again! 😤",
+        "Ok now this is hurting my feelings! 😢",
+        "You are now just being mean! 😭",
+        "Why are you doing this to me? 😭",
+        "Please give me a chance! 🙏",
+        "I'm begging you to stop! 🙏",
+        "I'll be sad na :(",
+        "please chello😭",
+        "please thangoo",
+        "please da kanna",
+      ];
+
+      let questionIndex = 0;
+
+      yesButton.addEventListener("click", function () {
+        responseMessage.style.display = "block";
+        responseMessage.innerText = " I love youuuuu ❤️\nWill you be my Mikasa ";
+        noButton.style.display = "none";
+        yesButton.style.display = "none";
+        bgMusic.play();
+        launchConfetti();
+        setInterval(createHeart, 500);
+      });
+
+      noButton.addEventListener("click", function () {
+        noButton.innerText = questions[questionIndex];
+        questionIndex = (questionIndex + 1) % questions.length;
+      });
+
+      function launchConfetti() {
+        const duration = 2 * 1000;
+        const end = Date.now() + duration;
+        (function frame() {
+          confetti({
+            particleCount: 7,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
+          });
+          confetti({
+            particleCount: 7,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+          });
+          if (Date.now() < end) requestAnimationFrame(frame);
+        })();
+      }
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    });
+  </script>
+</body>
+</html>
